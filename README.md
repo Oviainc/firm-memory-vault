@@ -1,1 +1,61 @@
-# firm-memory-vault
+# Firm Memory Vault
+
+**A trilingual document vault for small businesses that answers questions by quoting your own documents, local-first, no account, no subscription.**
+
+**Live tool:** https://oviainc.github.io/firm-memory-vault/
+
+![Workflow: add documents, ask a question, answer with citations](assets/workflow.svg)
+
+![Preview of the tool: vault panel and answer panel with a citation line](assets/preview.svg)
+
+## What we built
+
+We built this vault for a simple problem every small business knows: the answer exists somewhere in a policy, a price note, a set of terms or a procedure, but finding the exact wording takes longer than the question deserves. Firm Memory Vault keeps those documents in one place and brings the wording back in seconds.
+
+Retrieval is extractive and local: the tool finds and quotes passages from your own documents, it does not generate new text and nothing leaves the device.
+
+With this tool, we:
+
+- Add a **document** with a title and pasted text, in minutes, or load a plain text file (.txt or .md) read locally on the device
+- Give every document its **own language**, English, French or Spanish, so a French policy and a Spanish set of terms can live side by side in the same vault
+- Ask a **question** in plain words and get the best matching passages back, quoted word for word from the stored documents
+- See a **citation on every passage**, naming the source document title, so any answer can be checked against the original in one glance
+- Read a **plain no-match message** when no passage matches, in the interface language, instead of an invented answer
+- See the **document list and count** at all times, with a word count for the vault and a delete control on every document
+- Load **three sample documents** with one click to try the vault at once: a returns policy in English, opening hours and services in French, and delivery terms in Spanish, each clearly marked as a sample
+- Put the **business name** in the header line and on printed answers, so the vault reads as the business it belongs to
+- Print an answer as a clean page from the browser
+- Export or import a **JSON backup** of the business name and every document, so the vault can move to another device or be kept safe offline
+
+## Who we built it for
+
+Owners, managers and small teams who answer the same questions again and again from their own documents: returns, hours, delivery terms, warranties, procedures and house rules. Especially teams who work in more than one language and want the exact wording, not a paraphrase, every time.
+
+## Trilingual, properly
+
+The interface switches between **English, Français, and Español**. Each document also carries its own document language, chosen when the document is added. The interface wording, the no-match message and the answer lead are written in each language, not passed through word-for-word machine translation. Document text stays exactly as pasted, in whatever language the document was written in.
+
+## How the moat works
+
+- **Your documents accumulate here.** Every policy, term sheet and procedure added makes the next answer faster. That growing, structured set of the firm's own words is a switching cost no blank folder can match.
+- **Language depth is the niche.** Most document tools treat other languages as a thin translation layer. We wrote the full workflow, interface and messages, in English, French and Spanish from the start, and let each document keep its own language.
+- **Citations build trust.** Every passage names its source document, so the vault never asks for blind trust. Checking an answer takes seconds, and that habit keeps the vault in daily use.
+- **Exact wording compounds.** Because answers quote the documents word for word, the vault rewards keeping documents current: update the document once, and every future answer follows.
+- **It embeds in the daily workflow.** Answering customer and team questions is not a one-off task; it is the rhythm of running the business. A tool that sits in that rhythm stays.
+- **People see it.** Printed answers carry the business name and the source citation, so the vault shows its value every time an answer is shared.
+
+## Local-first and private
+
+There is no account and no server. Everything is stored only in the browser's local storage on the device where it is used, under a single storage key. Nothing is sent anywhere. Searching happens on the device: documents are split into passages, passages are scored against the words in the question, and the best passages are shown. Export a backup regularly, and import it on another device whenever needed.
+
+## Use it
+
+Open the tool, add the business name, paste the first document or load the sample documents, and ask the first question. No sign-up step stands in the way.
+
+## The managed version: The Firm Remembers
+
+Firm Memory Vault is the free front door to **The Firm Remembers**, the OVIA system for business memory. The vault covers one person, one device and one set of documents. The Firm Remembers takes the same idea further for a whole business: the document set held across the team, kept current as policies and terms change, and answers available wherever the work happens, built from the records already kept here. The vault stays free either way; the managed system is simply there when one device and one pair of hands are no longer enough.
+
+## Licence
+
+MIT, see `LICENSE`.
