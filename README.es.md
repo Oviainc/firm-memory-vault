@@ -1,0 +1,61 @@
+# Bóveda de memoria de la empresa
+
+**Una bóveda documental trilingüe para pequeñas empresas que responde preguntas citando sus propios documentos, local ante todo, sin cuenta, sin suscripción.**
+
+**Herramienta en vivo:** https://oviainc.github.io/firm-memory-vault/
+
+![Flujo: añadir documentos, hacer una pregunta, respuesta con citas](assets/workflow.svg)
+
+![Vista previa de la herramienta: panel de la bóveda y panel de respuesta con una línea de cita](assets/preview.svg)
+
+## Lo que construimos
+
+Construimos esta bóveda para un problema sencillo que toda pequeña empresa conoce: la respuesta existe en algún lugar de una política, una nota de precios, unas condiciones o un procedimiento, pero encontrar la redacción exacta lleva más tiempo del que la pregunta merece. La Bóveda de memoria de la empresa guarda esos documentos en un solo lugar y devuelve la redacción en segundos.
+
+La búsqueda es extractiva y local: la herramienta encuentra y cita pasajes de sus propios documentos, no genera texto nuevo y nada sale del dispositivo.
+
+Con esta herramienta, nosotros:
+
+- Añadimos un **documento** con un título y texto pegado, en minutos, o cargamos un archivo de texto plano (.txt o .md) leído localmente en el dispositivo
+- Damos a cada documento su **propio idioma**, español, inglés o francés, para que una política en francés y unas condiciones en español convivan en la misma bóveda
+- Hacemos una **pregunta** con palabras sencillas y recibimos los mejores pasajes coincidentes, citados palabra por palabra desde los documentos guardados
+- Vemos una **cita en cada pasaje**, que nombra el título del documento fuente, para que cualquier respuesta se compruebe en el original de un vistazo
+- Leemos un **mensaje claro cuando no hay coincidencia**, en el idioma de la interfaz, en lugar de una respuesta inventada
+- Vemos la **lista de documentos y su número** en todo momento, con el recuento de palabras de la bóveda y un control para eliminar cada documento
+- Cargamos **tres documentos de ejemplo** con un clic para probar la bóveda al momento: una política de devoluciones en inglés, horarios y servicios en francés, y condiciones de entrega en español, cada uno marcado con claridad como ejemplo
+- Ponemos el **nombre del negocio** en la línea del encabezado y en las respuestas impresas, para que la bóveda se lea como el negocio al que pertenece
+- Imprimimos una respuesta como página limpia desde el navegador
+- Exportamos o importamos una **copia de seguridad JSON** del nombre del negocio y de cada documento, para mover la bóveda a otro dispositivo o guardarla a salvo sin conexión
+
+## Para quién la construimos
+
+Para propietarios, responsables y equipos pequeños que responden una y otra vez las mismas preguntas desde sus propios documentos: devoluciones, horarios, condiciones de entrega, garantías, procedimientos y normas internas. Sobre todo para equipos que trabajan en más de un idioma y quieren la redacción exacta, no una paráfrasis, en cada ocasión.
+
+## Trilingüe, como debe ser
+
+La interfaz cambia entre **español, English y Français**. Cada documento lleva también su propio idioma, elegido al añadirlo. Los textos de la interfaz, el mensaje cuando no hay coincidencia y la introducción de las respuestas están redactados en cada idioma, sin pasar por una traducción automática palabra por palabra. El texto de los documentos queda tal como se pegó, en el idioma en que el documento fue escrito.
+
+## Cómo funciona la ventaja
+
+- **Sus documentos se acumulan aquí.** Cada política, hoja de condiciones y procedimiento añadido hace más rápida la siguiente respuesta. Ese conjunto creciente y estructurado de las propias palabras de la empresa crea un costo de cambio que ninguna carpeta vacía puede igualar.
+- **La profundidad de idiomas es el nicho.** La mayoría de las herramientas documentales tratan los demás idiomas como una fina capa de traducción. Redactamos todo el flujo, la interfaz y los mensajes en español, inglés y francés desde el principio, y cada documento conserva su propio idioma.
+- **Las citas crean confianza.** Cada pasaje nombra su documento fuente, así que la bóveda nunca pide confianza ciega. Comprobar una respuesta lleva segundos, y ese hábito mantiene la bóveda en uso diario.
+- **La redacción exacta se refuerza.** Como las respuestas citan los documentos palabra por palabra, la bóveda premia mantener los documentos al día: el documento se actualiza una vez, y cada respuesta futura lo sigue.
+- **Se integra en el trabajo diario.** Responder preguntas de clientes y del equipo no es una tarea aislada; es el ritmo de llevar el negocio. Una herramienta situada en ese ritmo permanece.
+- **La gente la ve.** Las respuestas impresas llevan el nombre del negocio y la cita de la fuente, así que la bóveda muestra su valor cada vez que una respuesta se comparte.
+
+## Local ante todo y privada
+
+No hay cuenta ni servidor. Todo se guarda solo en el almacenamiento local del navegador, en el dispositivo donde se usa, bajo una única clave de almacenamiento. Nada se envía a ningún lugar. La búsqueda ocurre en el dispositivo: los documentos se dividen en pasajes, los pasajes se puntúan según las palabras de la pregunta y se muestran los mejores pasajes. Exporte una copia de seguridad con regularidad e impórtela en otro dispositivo cuando lo necesite.
+
+## Usarla
+
+Abra la herramienta, añada el nombre del negocio, pegue el primer documento o cargue los documentos de ejemplo, y haga la primera pregunta. Ningún registro se interpone en el camino.
+
+## La versión gestionada: The Firm Remembers
+
+La Bóveda de memoria de la empresa es la puerta de entrada gratuita a **The Firm Remembers**, el sistema de OVIA para la memoria empresarial. La bóveda cubre a una persona, un dispositivo y un conjunto de documentos. The Firm Remembers lleva la misma idea más lejos para todo un negocio: el conjunto documental compartido por todo el equipo, mantenido al día a medida que cambian políticas y condiciones, y respuestas disponibles donde ocurre el trabajo, construidas desde los registros que ya se guardan aquí. La bóveda sigue siendo gratuita en cualquier caso; el sistema gestionado está simplemente ahí cuando un solo dispositivo y un solo par de manos ya no bastan.
+
+## Licencia
+
+MIT, ver `LICENSE`.
