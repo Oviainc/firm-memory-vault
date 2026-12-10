@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="260" viewBox="0 0 1060 260">
+<rect width="1060" height="260" fill="#f4f4f4"/>
+<text x="30" y="42" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#111111">Firm Memory Vault: workflow</text>
+<g font-family="Arial, sans-serif">
+<rect x="30" y="70" width="300" height="150" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="55" y="110" font-size="18" font-weight="bold" fill="#111111">1. Add documents</text>
+<text x="55" y="140" font-size="14" fill="#333333">Paste text or load a .txt file.</text>
+<text x="55" y="162" font-size="14" fill="#333333">Each document keeps its</text>
+<text x="55" y="184" font-size="14" fill="#333333">own language and title.</text>
+<rect x="380" y="70" width="300" height="150" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="405" y="110" font-size="18" font-weight="bold" fill="#111111">2. Ask a question</text>
+<text x="405" y="140" font-size="14" fill="#333333">Type a question in plain words.</text>
+<text x="405" y="162" font-size="14" fill="#333333">Passages are scored against</text>
+<text x="405" y="184" font-size="14" fill="#333333">the words in the question.</text>
+<rect x="730" y="70" width="300" height="150" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="755" y="110" font-size="18" font-weight="bold" fill="#111111">3. Answer with citations</text>
+<text x="755" y="140" font-size="14" fill="#333333">Best passages, quoted exactly,</text>
+<text x="755" y="162" font-size="14" fill="#333333">each with its source title.</text>
+<text x="755" y="184" font-size="14" fill="#333333">No match, said plainly.</text>
+<text x="345" y="152" font-size="26" fill="#111111">&#8594;</text>
+<text x="695" y="152" font-size="26" fill="#111111">&#8594;</text>
+</g>
+</svg>
