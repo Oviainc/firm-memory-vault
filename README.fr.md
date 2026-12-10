@@ -1,0 +1,61 @@
+# Coffre mémoire de l'entreprise
+
+**Un coffre documentaire trilingue pour les petites entreprises, qui répond aux questions en citant vos propres documents, local d'abord, sans compte, sans abonnement.**
+
+**Outil en ligne :** https://oviainc.github.io/firm-memory-vault/
+
+![Déroulement : ajouter des documents, poser une question, réponse avec références](assets/workflow.svg)
+
+![Aperçu de l'outil : panneau du coffre et panneau de réponse avec une ligne de référence](assets/preview.svg)
+
+## Ce que nous avons construit
+
+Nous avons construit ce coffre pour un problème simple que toute petite entreprise connaît : la réponse existe quelque part dans une politique, une note de prix, des conditions ou une procédure, mais retrouver la formulation exacte prend plus de temps que la question ne le mérite. Le Coffre mémoire de l'entreprise garde ces documents au même endroit et ramène la formulation en quelques secondes.
+
+La recherche est extractive et locale : l'outil trouve et cite des passages de vos propres documents, il ne génère aucun texte nouveau et rien ne quitte l'appareil.
+
+Avec cet outil, nous :
+
+- Ajoutons un **document** avec un titre et un texte collé, en quelques minutes, ou chargeons un fichier texte brut (.txt ou .md) lu localement sur l'appareil
+- Donnons à chaque document sa **propre langue**, français, anglais ou espagnol, pour qu'une politique en français et des conditions en espagnol vivent côte à côte dans le même coffre
+- Posons une **question** en mots simples et recevons les meilleurs passages correspondants, cités mot pour mot depuis les documents conservés
+- Voyons une **référence sur chaque passage**, qui nomme le titre du document source, pour que chaque réponse se vérifie d'un coup d'oeil dans l'original
+- Lisons un **message clair en cas d'absence de correspondance**, dans la langue de l'interface, plutôt qu'une réponse inventée
+- Voyons la **liste des documents et leur nombre** en tout temps, avec le nombre de mots du coffre et un bouton de suppression sur chaque document
+- Chargeons **trois documents d'exemple** en un clic pour essayer le coffre aussitôt : une politique de retour en anglais, les horaires et services en français, et les conditions de livraison en espagnol, chacun clairement indiqué comme exemple
+- Plaçons le **nom de l'entreprise** dans la ligne d'en-tête et sur les réponses imprimées, pour que le coffre se lise comme l'entreprise à laquelle il appartient
+- Imprimons une réponse en page propre depuis le navigateur
+- Exportons ou importons une **sauvegarde JSON** du nom de l'entreprise et de chaque document, pour déplacer le coffre vers un autre appareil ou le garder en sécurité hors ligne
+
+## Pour qui nous l'avons construit
+
+Pour les propriétaires, les gestionnaires et les petites équipes qui répondent sans cesse aux mêmes questions à partir de leurs propres documents : retours, horaires, conditions de livraison, garanties, procédures et règles internes. Surtout pour les équipes qui travaillent dans plus d'une langue et veulent la formulation exacte, et non une reformulation, à chaque fois.
+
+## Trilingue, pour de vrai
+
+L'interface bascule entre **français, English et Español**. Chaque document porte aussi sa propre langue, choisie au moment de l'ajout. Les libellés de l'interface, le message d'absence de correspondance et l'introduction des réponses sont rédigés dans chaque langue, sans passer par une traduction mot à mot automatique. Le texte des documents reste exactement tel qu'il a été collé, dans la langue où le document a été rédigé.
+
+## Comment l'avantage se construit
+
+- **Vos documents s'accumulent ici.** Chaque politique, chaque feuille de conditions et chaque procédure ajoutée rend la réponse suivante plus rapide. Cet ensemble croissant et structuré des propres mots de l'entreprise crée un coût de changement qu'aucun dossier vide ne peut égaler.
+- **La profondeur des langues fait la différence.** La plupart des outils documentaires traitent les autres langues comme une mince couche de traduction. Nous avons rédigé tout le parcours, l'interface et les messages, en français, en anglais et en espagnol dès le départ, et chaque document garde sa propre langue.
+- **Les références créent la confiance.** Chaque passage nomme son document source, donc le coffre ne demande jamais une confiance aveugle. Vérifier une réponse prend quelques secondes, et cette habitude garde le coffre en usage quotidien.
+- **La formulation exacte se renforce.** Comme les réponses citent les documents mot pour mot, le coffre récompense des documents tenus à jour : le document se corrige une fois, et chaque réponse future suit.
+- **Il s'insère dans le travail quotidien.** Répondre aux questions des clients et de l'équipe n'est pas une tâche ponctuelle ; c'est le rythme même de l'entreprise. Un outil placé dans ce rythme reste.
+- **Les gens le voient.** Les réponses imprimées portent le nom de l'entreprise et la référence de la source, donc le coffre montre sa valeur chaque fois qu'une réponse se partage.
+
+## Local d'abord et privé
+
+Il n'y a ni compte ni serveur. Tout est stocké uniquement dans le stockage local du navigateur, sur l'appareil où l'outil est utilisé, sous une seule clé de stockage. Rien n'est envoyé nulle part. La recherche se fait sur l'appareil : les documents sont découpés en passages, les passages sont notés selon les mots de la question, et les meilleurs passages sont affichés. Exportez une sauvegarde régulièrement, et importez-la sur un autre appareil au besoin.
+
+## L'utiliser
+
+Ouvrez l'outil, ajoutez le nom de l'entreprise, collez le premier document ou chargez les documents d'exemple, et posez la première question. Aucune inscription ne se met en travers.
+
+## La version gérée : The Firm Remembers
+
+Le Coffre mémoire de l'entreprise est la porte d'entrée gratuite de **The Firm Remembers**, le système OVIA pour la mémoire d'entreprise. Le coffre couvre une personne, un appareil et un ensemble de documents. The Firm Remembers pousse la même idée plus loin pour toute une entreprise : l'ensemble documentaire partagé par toute l'équipe, tenu à jour à mesure que les politiques et les conditions changent, et des réponses disponibles là où le travail se fait, construites à partir des registres déjà tenus ici. Le coffre reste gratuit dans tous les cas ; le système géré est simplement là lorsqu'un seul appareil et une seule paire de mains ne suffisent plus.
+
+## Licence
+
+MIT, voir `LICENSE`.
