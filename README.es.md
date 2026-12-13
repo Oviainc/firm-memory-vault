@@ -22,6 +22,7 @@ Con esta herramienta, nosotros:
 - Vemos una **cita en cada pasaje**, que nombra el título del documento fuente, para que cualquier respuesta se compruebe en el original de un vistazo
 - Leemos un **mensaje claro cuando no hay coincidencia**, en el idioma de la interfaz, en lugar de una respuesta inventada
 - Vemos la **lista de documentos y su número** en todo momento, con el recuento de palabras de la bóveda y un control para eliminar cada documento
+- Abrimos con una **empresa ficticia de demostración**, Verano Studio, cuyos documentos de demostración en inglés, francés y español llevan un aviso claramente indicado, para que la primera pregunta ya tenga de dónde responder; un clic borra la demostración para siempre y empieza de vacío
 - Cargamos **tres documentos de ejemplo** con un clic para probar la bóveda al momento: una política de devoluciones en inglés, horarios y servicios en francés, y condiciones de entrega en español, cada uno marcado con claridad como ejemplo
 - Ponemos el **nombre del negocio** en la línea del encabezado y en las respuestas impresas, para que la bóveda se lea como el negocio al que pertenece
 - Imprimimos una respuesta como página limpia desde el navegador
@@ -31,9 +32,9 @@ Con esta herramienta, nosotros:
 
 Para propietarios, responsables y equipos pequeños que responden una y otra vez las mismas preguntas desde sus propios documentos: devoluciones, horarios, condiciones de entrega, garantías, procedimientos y normas internas. Sobre todo para equipos que trabajan en más de un idioma y quieren la redacción exacta, no una paráfrasis, en cada ocasión.
 
-## Trilingüe, como debe ser
+## Idiomas, como debe ser
 
-La interfaz cambia entre **español, English y Français**. Cada documento lleva también su propio idioma, elegido al añadirlo. Los textos de la interfaz, el mensaje cuando no hay coincidencia y la introducción de las respuestas están redactados en cada idioma, sin pasar por una traducción automática palabra por palabra. El texto de los documentos queda tal como se pegó, en el idioma en que el documento fue escrito.
+La interfaz lleva el conjunto completo de idiomas de OVIA: un **selector de 76 idiomas**, el inglés como fuente, los textos de interfaz en francés y español redactados a mano, y los otros 73 idiomas pasando por el mismo flujo de traducción que el sitio de OVIA. Cada documento lleva también **su propio idioma**, inglés, francés o español, elegido al añadirlo, y las respuestas, el mensaje cuando no hay coincidencia y la introducción de las respuestas están redactados en esos tres idiomas, sin pasar por una traducción automática palabra por palabra. El texto de los documentos queda tal como se pegó, en el idioma en que el documento fue escrito.
 
 ## Cómo funciona la ventaja
 

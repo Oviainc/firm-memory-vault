@@ -22,6 +22,7 @@ With this tool, we:
 - See a **citation on every passage**, naming the source document title, so any answer can be checked against the original in one glance
 - Read a **plain no-match message** when no passage matches, in the interface language, instead of an invented answer
 - See the **document list and count** at all times, with a word count for the vault and a delete control on every document
+- Open on a **fictional demo business**, Verano Studio, whose demo documents in English, French and Spanish sit under a plainly labelled banner, so the first question already has something to answer from; one click clears the demo permanently and starts empty
 - Load **three sample documents** with one click to try the vault at once: a returns policy in English, opening hours and services in French, and delivery terms in Spanish, each clearly marked as a sample
 - Put the **business name** in the header line and on printed answers, so the vault reads as the business it belongs to
 - Print an answer as a clean page from the browser
@@ -31,9 +32,9 @@ With this tool, we:
 
 Owners, managers and small teams who answer the same questions again and again from their own documents: returns, hours, delivery terms, warranties, procedures and house rules. Especially teams who work in more than one language and want the exact wording, not a paraphrase, every time.
 
-## Trilingual, properly
+## Languages, properly
 
-The interface switches between **English, Français, and Español**. Each document also carries its own document language, chosen when the document is added. The interface wording, the no-match message and the answer lead are written in each language, not passed through word-for-word machine translation. Document text stays exactly as pasted, in whatever language the document was written in.
+The interface carries the full OVIA language set: a **76-language picker**, English as the source, the French and Spanish interface wording written by hand, and the other 73 languages running through the same translate flow as the OVIA site. Each document also carries its **own document language**, English, French or Spanish, chosen when the document is added, and the answers, the no-match message and the answer lead are written in those three languages, not passed through word-for-word machine translation. Document text stays exactly as pasted, in whatever language the document was written in.
 
 ## How the moat works
 

@@ -22,6 +22,7 @@ Avec cet outil, nous :
 - Voyons une **référence sur chaque passage**, qui nomme le titre du document source, pour que chaque réponse se vérifie d'un coup d'oeil dans l'original
 - Lisons un **message clair en cas d'absence de correspondance**, dans la langue de l'interface, plutôt qu'une réponse inventée
 - Voyons la **liste des documents et leur nombre** en tout temps, avec le nombre de mots du coffre et un bouton de suppression sur chaque document
+- Ouvrons sur une **entreprise fictive de démonstration**, Verano Studio, dont les documents de démonstration en anglais, en français et en espagnol portent une bannière clairement indiquée, pour que la première question ait déjà de quoi répondre ; un clic efface la démonstration définitivement et repart de zéro
 - Chargeons **trois documents d'exemple** en un clic pour essayer le coffre aussitôt : une politique de retour en anglais, les horaires et services en français, et les conditions de livraison en espagnol, chacun clairement indiqué comme exemple
 - Plaçons le **nom de l'entreprise** dans la ligne d'en-tête et sur les réponses imprimées, pour que le coffre se lise comme l'entreprise à laquelle il appartient
 - Imprimons une réponse en page propre depuis le navigateur
@@ -31,9 +32,9 @@ Avec cet outil, nous :
 
 Pour les propriétaires, les gestionnaires et les petites équipes qui répondent sans cesse aux mêmes questions à partir de leurs propres documents : retours, horaires, conditions de livraison, garanties, procédures et règles internes. Surtout pour les équipes qui travaillent dans plus d'une langue et veulent la formulation exacte, et non une reformulation, à chaque fois.
 
-## Trilingue, pour de vrai
+## Les langues, pour de vrai
 
-L'interface bascule entre **français, English et Español**. Chaque document porte aussi sa propre langue, choisie au moment de l'ajout. Les libellés de l'interface, le message d'absence de correspondance et l'introduction des réponses sont rédigés dans chaque langue, sans passer par une traduction mot à mot automatique. Le texte des documents reste exactement tel qu'il a été collé, dans la langue où le document a été rédigé.
+L'interface porte l'ensemble complet des langues OVIA : un **sélecteur de 76 langues**, l'anglais comme source, les libellés français et espagnols rédigés à la main, et les 73 autres langues passant par le même flux de traduction que le site OVIA. Chaque document porte aussi **sa propre langue**, anglais, français ou espagnol, choisie au moment de l'ajout, et les réponses, le message d'absence de correspondance et l'introduction des réponses sont rédigés dans ces trois langues, sans passer par une traduction mot à mot automatique. Le texte des documents reste exactement tel qu'il a été collé, dans la langue où le document a été rédigé.
 
 ## Comment l'avantage se construit
 
