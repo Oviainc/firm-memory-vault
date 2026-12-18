@@ -1,6 +1,6 @@
 # Bóveda de memoria de la empresa
 
-**Una bóveda documental trilingüe para pequeñas empresas que responde preguntas citando sus propios documentos, local ante todo, sin cuenta, sin suscripción.**
+**Una bóveda documental para pequeñas empresas que responde preguntas citando sus propios documentos, local ante todo, sin cuenta, sin suscripción, con respuestas escritas en español, inglés y francés y una interfaz en 76 idiomas.**
 
 **Herramienta en vivo:** https://oviainc.github.io/firm-memory-vault/
 
@@ -39,7 +39,7 @@ La interfaz lleva el conjunto completo de idiomas de OVIA: un **selector de 76 i
 ## Cómo funciona la ventaja
 
 - **Sus documentos se acumulan aquí.** Cada política, hoja de condiciones y procedimiento añadido hace más rápida la siguiente respuesta. Ese conjunto creciente y estructurado de las propias palabras de la empresa crea un costo de cambio que ninguna carpeta vacía puede igualar.
-- **La profundidad de idiomas es el nicho.** La mayoría de las herramientas documentales tratan los demás idiomas como una fina capa de traducción. Redactamos todo el flujo, la interfaz y los mensajes en español, inglés y francés desde el principio, y cada documento conserva su propio idioma.
+- **La profundidad de idiomas es el nicho.** La mayoría de las herramientas documentales tratan los demás idiomas como una fina capa de traducción. Redactamos todo el flujo y los mensajes en español, inglés y francés desde el principio, cada documento conserva su propio idioma, y la interfaz lleva 76 idiomas.
 - **Las citas crean confianza.** Cada pasaje nombra su documento fuente, así que la bóveda nunca pide confianza ciega. Comprobar una respuesta lleva segundos, y ese hábito mantiene la bóveda en uso diario.
 - **La redacción exacta se refuerza.** Como las respuestas citan los documentos palabra por palabra, la bóveda premia mantener los documentos al día: el documento se actualiza una vez, y cada respuesta futura lo sigue.
 - **Se integra en el trabajo diario.** Responder preguntas de clientes y del equipo no es una tarea aislada; es el ritmo de llevar el negocio. Una herramienta situada en ese ritmo permanece.

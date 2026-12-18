@@ -1,6 +1,6 @@
 # Coffre mémoire de l'entreprise
 
-**Un coffre documentaire trilingue pour les petites entreprises, qui répond aux questions en citant vos propres documents, local d'abord, sans compte, sans abonnement.**
+**Un coffre documentaire pour les petites entreprises qui répond aux questions en citant vos propres documents, local d'abord, sans compte, sans abonnement, avec des réponses écrites en français, anglais et espagnol et une interface en 76 langues.**
 
 **Outil en ligne :** https://oviainc.github.io/firm-memory-vault/
 
@@ -39,7 +39,7 @@ L'interface porte l'ensemble complet des langues OVIA : un **sélecteur de 76 la
 ## Comment l'avantage se construit
 
 - **Vos documents s'accumulent ici.** Chaque politique, chaque feuille de conditions et chaque procédure ajoutée rend la réponse suivante plus rapide. Cet ensemble croissant et structuré des propres mots de l'entreprise crée un coût de changement qu'aucun dossier vide ne peut égaler.
-- **La profondeur des langues fait la différence.** La plupart des outils documentaires traitent les autres langues comme une mince couche de traduction. Nous avons rédigé tout le parcours, l'interface et les messages, en français, en anglais et en espagnol dès le départ, et chaque document garde sa propre langue.
+- **La profondeur des langues fait la différence.** La plupart des outils documentaires traitent les autres langues comme une mince couche de traduction. Nous avons rédigé tout le parcours et les messages en français, en anglais et en espagnol dès le départ, chaque document garde sa propre langue, et l'interface porte 76 langues.
 - **Les références créent la confiance.** Chaque passage nomme son document source, donc le coffre ne demande jamais une confiance aveugle. Vérifier une réponse prend quelques secondes, et cette habitude garde le coffre en usage quotidien.
 - **La formulation exacte se renforce.** Comme les réponses citent les documents mot pour mot, le coffre récompense des documents tenus à jour : le document se corrige une fois, et chaque réponse future suit.
 - **Il s'insère dans le travail quotidien.** Répondre aux questions des clients et de l'équipe n'est pas une tâche ponctuelle ; c'est le rythme même de l'entreprise. Un outil placé dans ce rythme reste.

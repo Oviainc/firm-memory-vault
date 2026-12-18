@@ -1,6 +1,6 @@
 # Firm Memory Vault
 
-**A trilingual document vault for small businesses that answers questions by quoting your own documents, local-first, no account, no subscription.**
+**A local-first document vault for small businesses that answers questions by quoting your own documents, with answers in English, French and Spanish and an interface in 76 languages, no account, no subscription.**
 
 **Live tool:** https://oviainc.github.io/firm-memory-vault/
 
@@ -39,7 +39,7 @@ The interface carries the full OVIA language set: a **76-language picker**, Engl
 ## How the moat works
 
 - **Your documents accumulate here.** Every policy, term sheet and procedure added makes the next answer faster. That growing, structured set of the firm's own words is a switching cost no blank folder can match.
-- **Language depth is the niche.** Most document tools treat other languages as a thin translation layer. We wrote the full workflow, interface and messages, in English, French and Spanish from the start, and let each document keep its own language.
+- **Language depth is the niche.** Most document tools treat other languages as a thin translation layer. We wrote the full workflow and messages in English, French and Spanish from the start, let each document keep its own language, and the interface carries 76 languages.
 - **Citations build trust.** Every passage names its source document, so the vault never asks for blind trust. Checking an answer takes seconds, and that habit keeps the vault in daily use.
 - **Exact wording compounds.** Because answers quote the documents word for word, the vault rewards keeping documents current: update the document once, and every future answer follows.
 - **It embeds in the daily workflow.** Answering customer and team questions is not a one-off task; it is the rhythm of running the business. A tool that sits in that rhythm stays.
