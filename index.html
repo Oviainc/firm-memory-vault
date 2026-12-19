@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-white.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Firm Memory Vault: a document vault that answers from your own documents — Ovia Inc</title>
-<meta name="description" content="We built a local-first document vault for small businesses, with answers written in English, French and Spanish and an interface in 76 languages. Add your own documents, ask a question, and get an answer quoted from those documents with a citation for every passage. No account, no server, nothing leaves the device.">
+<meta name="description" content="We built a local-first document vault for small businesses, with answers written in English, French and Spanish and an interface in 76 languages. Add your own documents, name who keeps each one current and when it is next reviewed, ask a question, and get an answer quoted from those documents with a citation for every passage. No account, no server, nothing leaves the device.">
 <style>
 :root{--ink:#111111;--bg:#f4f4f4;--card:#ffffff;--line:#dcdcdc;--muted:#666666;--soft:#eeeeee;--dark:#000000}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -25,7 +25,7 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
 textarea{min-height:120px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
 .btn.primary{background:#000;color:#fff;border-color:#000}.btn.small{padding:6px 10px;font-size:13px}.btn.danger{color:#000;text-decoration:underline}.btn[disabled]{opacity:.4;cursor:not-allowed}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
 .stat{background:var(--soft);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}.stat span{font-size:13px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 td.num,th.num{text-align:right}
@@ -58,7 +58,8 @@ footer .foot-tag{font-weight:700;color:var(--ink)}
 <section class="card"><h2 id="t-dash">At a glance</h2><div class="stats">
 <div class="stat"><b id="st-docs">0</b><span id="t-doccount">Documents stored</span></div>
 <div class="stat"><b id="st-words">0</b><span id="t-wordcount">Words stored</span></div>
-<div class="stat"><b id="st-qs">0</b><span id="t-qcount">Questions asked on this device</span></div></div>
+<div class="stat"><b id="st-qs">0</b><span id="t-qcount">Questions asked on this device</span></div>
+<div class="stat"><b id="st-due">0</b><span id="t-reviewstat">Documents due for review</span></div></div>
 <p class="small" id="t-local">Everything is stored only on this device, in browser local storage. Export a backup regularly.</p>
 <div class="actions"><button class="btn small" id="btn-samples">Load sample documents</button><button class="btn small" id="btn-export">Export backup (JSON)</button><label class="btn small" style="cursor:pointer"><span id="t-import">Import backup</span><input type="file" id="file-import" accept=".json" hidden></label></div>
 </section>
@@ -75,6 +76,10 @@ footer .foot-tag{font-weight:700;color:var(--ink)}
 <section class="card"><h2 id="t-add">Add a document</h2>
 <label id="l-doctitle" for="doc-title">Document title</label>
 <input id="doc-title" placeholder="Returns policy">
+<label id="l-docowner" for="doc-owner">Document owner</label>
+<input id="doc-owner" placeholder="Name of the person who keeps this document current">
+<label id="l-docdue" for="doc-due">Review by</label>
+<input id="doc-due" type="date">
 <label id="l-doclang" for="doc-lang">Document language</label>
 <select id="doc-lang"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
 <label id="l-doctext" for="doc-text">Document text</label>
@@ -90,13 +95,18 @@ footer .foot-tag{font-weight:700;color:var(--ink)}
 <input id="biz-name" placeholder="Studio Example">
 <p class="small" id="t-biznote">The business name appears in the header line above and in printed answers.</p>
 <h3 id="t-data">Backup and export</h3>
-<p class="small" id="t-datanote">The backup holds the business name and every document stored in the vault. Keep a copy somewhere safe.</p>
+<p class="small" id="t-datanote">The backup holds the business name and every document stored in the vault, with its owner, its last reviewed date and its next review date. Keep a copy somewhere safe.</p>
 <div class="actions"><button class="btn small" id="btn-export2">Export backup (JSON)</button><label class="btn small" style="cursor:pointer"><span id="t-import2">Import backup</span><input type="file" id="file-import2" accept=".json" hidden></label></div>
 </section>
 </div>
 
 <section class="card"><h2 id="t-list">Documents in the vault</h2>
 <div id="doc-list"><p class="small">No documents yet.</p></div>
+</section>
+
+<section class="card"><h2 id="t-byreview">By review</h2>
+<div id="review-list"><p class="small">No documents yet.</p></div>
+<p class="small" id="t-reviewnote">Every document split by its review date: overdue for review, due within 30 days, current, or no review date set yet, with the documents that carry an owner counted, so a document nobody keeps current is visible as exactly that.</p>
 </section>
 
 <section class="card"><h2 id="t-about">About this vault</h2>
@@ -109,9 +119,9 @@ footer .foot-tag{font-weight:700;color:var(--ink)}
 const HANDSET=['en','fr','es'];
 const RTL=['ar','he','fa','ur'];
 var STR = {
-en:{title:"Firm Memory Vault",sub:"We keep the documents a small business relies on in one vault, on this device, and answer questions by finding and quoting passages from those documents, with a citation for every passage, in English, French, or Spanish, with an interface in 76 languages. No account, and nothing leaves the device.",dash:"At a glance",doccount:"Documents stored",wordcount:"Words stored",qcount:"Questions asked on this device",local:"Everything is stored only on this device, in browser local storage. Export a backup regularly.",samples:"Load sample documents",expjson:"Export backup (JSON)",impjson:"Import backup",ask:"Ask a question",question:"Your question",qplaceholder:"Type a question about your documents",askbtn:"Ask",printbtn:"Print answer",noanswer:"No answer yet. Add documents, then ask a question.",how:"How answers work: we split each document into passages, score the passages against the words in the question, and show the best matching passages word for word. We do not write new text. If no passage matches, we say so plainly.",nomatch:"No passage in your documents matches that question. Try different words, or add the document that covers it.",foundlead:"Best matching passages from your documents:",source:"Source",add:"Add a document",doctitle:"Document title",titleplaceholder:"Returns policy",doclang:"Document language",doctext:"Document text",textplaceholder:"Paste the full text of the document here",docfile:"Or load a text file",addbtn:"Add document",addnote:"Files are read locally on this device. Only plain text files (.txt or .md) are read as text.",biz:"Your business",bname:"Business name",biznote:"The business name appears in the header line above and in printed answers.",data:"Backup and export",datanote:"The backup holds the business name and every document stored in the vault. Keep a copy somewhere safe.",list:"Documents in the vault",nodocs:"No documents yet.",del:"Delete",words:"words",about:"About this vault",abouttext:"We built Firm Memory Vault as the free front door to The Firm Remembers, our managed system for business memory. The vault lives here, in your browser, at no cost, and the documents stay yours. When a business needs the same memory held across a whole team, kept current, and answered from every day, The Firm Remembers takes that work over. The vault stays free either way; the managed system is simply there when the work is better handed over.",foot:"We built this vault so a small business can find its own words again in seconds: the policy, the hours, the terms, quoted exactly as written, with the source named every time.",needtitle:"Please add a title and some text first.",vaultof:"Document vault of",answerfor:"Answer for",demo:"Demo data, fictional",demop:"This vault opens with a fictional business, Verano Studio, and its documents in English, French and Spanish, so the first question already has something to answer from. Explore freely: no document here is real. Clear the demo to start with your own documents.",democlear:"Clear demo data and start empty",langlabel:"Language",mbhead:"Designed in the Studio. Proven in the Lab.",mbdef:"OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end.",mbbuyer:"Anyone. Any domain. Premium by design.",mbdoor:"Got questions?"},
-fr:{title:"Coffre mémoire de l'entreprise",sub:"Nous gardons les documents dont une petite entreprise dépend dans un seul coffre, sur cet appareil, et nous répondons aux questions en trouvant et en citant des passages de ces documents, avec une référence pour chaque passage, en français, en anglais ou en espagnol, avec une interface en 76 langues. Aucun compte, et rien ne quitte l'appareil.",dash:"En un coup d'oeil",doccount:"Documents conservés",wordcount:"Mots conservés",qcount:"Questions posées sur cet appareil",local:"Tout est stocké uniquement sur cet appareil, dans le stockage local du navigateur. Exportez une sauvegarde régulièrement.",samples:"Charger les documents d'exemple",expjson:"Exporter la sauvegarde (JSON)",impjson:"Importer une sauvegarde",ask:"Poser une question",question:"Votre question",qplaceholder:"Écrivez une question sur vos documents",askbtn:"Demander",printbtn:"Imprimer la réponse",noanswer:"Pas encore de réponse. Ajoutez des documents, puis posez une question.",how:"Comment les réponses fonctionnent : nous découpons chaque document en passages, nous notons les passages selon les mots de la question, et nous montrons les meilleurs passages mot pour mot. Nous n'écrivons aucun texte nouveau. Si aucun passage ne correspond, nous le disons simplement.",nomatch:"Aucun passage de vos documents ne correspond à cette question. Essayez d'autres mots, ou ajoutez le document qui traite du sujet.",foundlead:"Meilleurs passages correspondants dans vos documents :",source:"Source",add:"Ajouter un document",doctitle:"Titre du document",titleplaceholder:"Politique de retour",doclang:"Langue du document",doctext:"Texte du document",textplaceholder:"Collez ici le texte complet du document",docfile:"Ou charger un fichier texte",addbtn:"Ajouter le document",addnote:"Les fichiers sont lus localement sur cet appareil. Seuls les fichiers texte brut (.txt ou .md) sont lus comme texte.",biz:"Votre entreprise",bname:"Nom de l'entreprise",biznote:"Le nom de l'entreprise apparaît dans la ligne d'en-tête ci-dessus et dans les réponses imprimées.",data:"Sauvegarde et export",datanote:"La sauvegarde contient le nom de l'entreprise et chaque document conservé dans le coffre. Gardez une copie en lieu sûr.",list:"Documents dans le coffre",nodocs:"Aucun document pour le moment.",del:"Supprimer",words:"mots",about:"À propos de ce coffre",abouttext:"Nous avons conçu le Coffre mémoire de l'entreprise comme la porte d'entrée gratuite de The Firm Remembers, notre système géré pour la mémoire d'entreprise. Le coffre vit ici, dans votre navigateur, sans frais, et les documents restent les vôtres. Lorsqu'une entreprise a besoin de la même mémoire partagée par toute une équipe, tenue à jour et consultée chaque jour, The Firm Remembers prend ce travail en charge. Le coffre reste gratuit dans tous les cas ; le système géré est simplement là lorsque le travail mérite d'être confié.",foot:"Nous avons conçu ce coffre pour qu'une petite entreprise retrouve ses propres mots en quelques secondes : la politique, les horaires, les conditions, cités exactement comme écrits, avec la source nommée à chaque fois.",needtitle:"Veuillez d'abord ajouter un titre et du texte.",vaultof:"Coffre documentaire de",answerfor:"Réponse pour",demo:"Données de démonstration, fictives",demop:"Ce coffre s'ouvre avec une entreprise fictive, Verano Studio, et ses documents en anglais, en français et en espagnol, pour que la première question ait déjà de quoi répondre. Explorez librement : aucun document ici n'est réel. Effacez la démonstration pour commencer avec vos propres documents.",democlear:"Effacer les données de démonstration et commencer vide",langlabel:"Langue",mbhead:"Conçu dans le studio. Prouvé dans le laboratoire.",mbdef:"OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : des systèmes qui répondent, apprennent, créent, immergent, sécurisent et durent, le tout géré de bout en bout.",mbbuyer:"Tout le monde. Tout domaine. Premium par conception.",mbdoor:"Des questions ?"},
-es:{title:"Bóveda de memoria de la empresa",sub:"Guardamos los documentos de los que depende una pequeña empresa en una sola bóveda, en este dispositivo, y respondemos preguntas buscando y citando pasajes de esos documentos, con una cita para cada pasaje, en español, inglés o francés, con una interfaz en 76 idiomas. Sin cuenta, y nada sale del dispositivo.",dash:"De un vistazo",doccount:"Documentos guardados",wordcount:"Palabras guardadas",qcount:"Preguntas hechas en este dispositivo",local:"Todo se guarda solo en este dispositivo, en el almacenamiento local del navegador. Exporte una copia de seguridad con regularidad.",samples:"Cargar documentos de ejemplo",expjson:"Exportar copia (JSON)",impjson:"Importar copia",ask:"Hacer una pregunta",question:"Su pregunta",qplaceholder:"Escriba una pregunta sobre sus documentos",askbtn:"Preguntar",printbtn:"Imprimir respuesta",noanswer:"Aún no hay respuesta. Añada documentos y luego haga una pregunta.",how:"Cómo funcionan las respuestas: dividimos cada documento en pasajes, puntuamos los pasajes según las palabras de la pregunta y mostramos los mejores pasajes palabra por palabra. No escribimos texto nuevo. Si ningún pasaje coincide, lo decimos con claridad.",nomatch:"Ningún pasaje de sus documentos coincide con esa pregunta. Pruebe con otras palabras o añada el documento que trata el tema.",foundlead:"Mejores pasajes coincidentes de sus documentos:",source:"Fuente",add:"Añadir un documento",doctitle:"Título del documento",titleplaceholder:"Política de devoluciones",doclang:"Idioma del documento",doctext:"Texto del documento",textplaceholder:"Pegue aquí el texto completo del documento",docfile:"O cargar un archivo de texto",addbtn:"Añadir documento",addnote:"Los archivos se leen localmente en este dispositivo. Solo los archivos de texto plano (.txt o .md) se leen como texto.",biz:"Su negocio",bname:"Nombre del negocio",biznote:"El nombre del negocio aparece en la línea del encabezado y en las respuestas impresas.",data:"Copia de seguridad y exportación",datanote:"La copia guarda el nombre del negocio y cada documento guardado en la bóveda. Guarde una copia en un lugar seguro.",list:"Documentos en la bóveda",nodocs:"Aún no hay documentos.",del:"Eliminar",words:"palabras",about:"Acerca de esta bóveda",abouttext:"Creamos la Bóveda de memoria de la empresa como la puerta de entrada gratuita a The Firm Remembers, nuestro sistema gestionado para la memoria empresarial. La bóveda vive aquí, en su navegador, sin costo, y los documentos siguen siendo suyos. Cuando una empresa necesita la misma memoria compartida por todo un equipo, mantenida al día y consultada cada día, The Firm Remembers se encarga de ese trabajo. La bóveda sigue siendo gratuita en cualquier caso; el sistema gestionado está simplemente ahí cuando el trabajo merece delegarse.",foot:"Creamos esta bóveda para que una pequeña empresa encuentre sus propias palabras en segundos: la política, los horarios, las condiciones, citados tal como están escritos, con la fuente nombrada cada vez.",needtitle:"Añada primero un título y algo de texto.",vaultof:"Bóveda documental de",answerfor:"Respuesta para",demo:"Datos de demostración, ficticios",demop:"Esta bóveda se abre con una empresa ficticia, Verano Studio, y sus documentos en inglés, francés y español, para que la primera pregunta ya tenga de dónde responder. Explore con libertad: ningún documento aquí es real. Borre la demostración para empezar con sus propios documentos.",democlear:"Borrar los datos de demostración y empezar vacío",langlabel:"Idioma",mbhead:"Diseñado en el estudio. Probado en el laboratorio.",mbdef:"OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: sistemas que responden, aprenden, crean, sumergen, aseguran y perduran, todo ello gestionado de principio a fin.",mbbuyer:"Cualquiera. Cualquier dominio. Premium por diseño.",mbdoor:"¿Preguntas?"}
+en:{title:"Firm Memory Vault",sub:"We keep the documents a small business relies on in one vault, on this device, and answer questions by finding and quoting passages from those documents, with a citation for every passage, in English, French, or Spanish, with an interface in 76 languages. No account, and nothing leaves the device.",dash:"At a glance",doccount:"Documents stored",wordcount:"Words stored",qcount:"Questions asked on this device",local:"Everything is stored only on this device, in browser local storage. Export a backup regularly.",samples:"Load sample documents",expjson:"Export backup (JSON)",impjson:"Import backup",ask:"Ask a question",question:"Your question",qplaceholder:"Type a question about your documents",askbtn:"Ask",printbtn:"Print answer",noanswer:"No answer yet. Add documents, then ask a question.",how:"How answers work: we split each document into passages, score the passages against the words in the question, and show the best matching passages word for word. We do not write new text. If no passage matches, we say so plainly. If the document a passage comes from is past its review date, its citation says so, because a quote can be exact and still out of date.",nomatch:"No passage in your documents matches that question. Try different words, or add the document that covers it.",foundlead:"Best matching passages from your documents:",source:"Source",add:"Add a document",doctitle:"Document title",titleplaceholder:"Returns policy",doclang:"Document language",doctext:"Document text",textplaceholder:"Paste the full text of the document here",docfile:"Or load a text file",addbtn:"Add document",addnote:"Files are read locally on this device. Only plain text files (.txt or .md) are read as text.",biz:"Your business",bname:"Business name",biznote:"The business name appears in the header line above and in printed answers.",data:"Backup and export",datanote:"The backup holds the business name and every document stored in the vault, with its owner, its last reviewed date and its next review date. Keep a copy somewhere safe.",list:"Documents in the vault",nodocs:"No documents yet.",del:"Delete",words:"words",owner:"Document owner",ownerplaceholder:"Name of the person who keeps this document current",reviewdue:"Review by",lastreviewed:"Last reviewed",noowner:"No owner yet",noreviewdate:"No review date set",setowner:"Set owner",ownerprompt:"Name of the person who keeps this document current (leave empty to clear)",setreview:"Set review date",reviewprompt:"Next review date for this document, as YYYY-MM-DD (leave empty to clear)",markreviewed:"Mark reviewed",nextreviewprompt:"Next review date, as YYYY-MM-DD (leave empty for none)",baddate:"Please use a date as YYYY-MM-DD.",byreview:"By review",overdue:"Overdue for review",duesoon:"Due within 30 days",current:"Current",revnodate:"No review date set",reviewstat:"Documents due for review",withowner:"Documents with an owner",reviewflag:"review overdue",reviewnote:"Every document split by its review date: overdue for review, due within 30 days, current, or no review date set yet, with the documents that carry an owner counted, so a document nobody keeps current is visible as exactly that.",about:"About this vault",abouttext:"We built Firm Memory Vault as the free front door to The Firm Remembers, our managed system for business memory. The vault lives here, in your browser, at no cost, and the documents stay yours. When a business needs the same memory held across a whole team, kept current, and answered from every day, The Firm Remembers takes that work over. The vault stays free either way; the managed system is simply there when the work is better handed over.",foot:"We built this vault so a small business can find its own words again in seconds: the policy, the hours, the terms, quoted exactly as written, with the source named every time.",needtitle:"Please add a title and some text first.",vaultof:"Document vault of",answerfor:"Answer for",demo:"Demo data, fictional",demop:"This vault opens with a fictional business, Verano Studio, and its documents in English, French and Spanish, so the first question already has something to answer from. Explore freely: no document here is real. Clear the demo to start with your own documents.",democlear:"Clear demo data and start empty",langlabel:"Language",mbhead:"Designed in the Studio. Proven in the Lab.",mbdef:"OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end.",mbbuyer:"Anyone. Any domain. Premium by design.",mbdoor:"Got questions?"},
+fr:{title:"Coffre mémoire de l'entreprise",sub:"Nous gardons les documents dont une petite entreprise dépend dans un seul coffre, sur cet appareil, et nous répondons aux questions en trouvant et en citant des passages de ces documents, avec une référence pour chaque passage, en français, en anglais ou en espagnol, avec une interface en 76 langues. Aucun compte, et rien ne quitte l'appareil.",dash:"En un coup d'oeil",doccount:"Documents conservés",wordcount:"Mots conservés",qcount:"Questions posées sur cet appareil",local:"Tout est stocké uniquement sur cet appareil, dans le stockage local du navigateur. Exportez une sauvegarde régulièrement.",samples:"Charger les documents d'exemple",expjson:"Exporter la sauvegarde (JSON)",impjson:"Importer une sauvegarde",ask:"Poser une question",question:"Votre question",qplaceholder:"Écrivez une question sur vos documents",askbtn:"Demander",printbtn:"Imprimer la réponse",noanswer:"Pas encore de réponse. Ajoutez des documents, puis posez une question.",how:"Comment les réponses fonctionnent : nous découpons chaque document en passages, nous notons les passages selon les mots de la question, et nous montrons les meilleurs passages mot pour mot. Nous n'écrivons aucun texte nouveau. Si aucun passage ne correspond, nous le disons simplement. Si le document d'où vient un passage a passé sa date de relecture, sa référence le dit, parce qu'une citation peut être exacte et quand même périmée.",nomatch:"Aucun passage de vos documents ne correspond à cette question. Essayez d'autres mots, ou ajoutez le document qui traite du sujet.",foundlead:"Meilleurs passages correspondants dans vos documents :",source:"Source",add:"Ajouter un document",doctitle:"Titre du document",titleplaceholder:"Politique de retour",doclang:"Langue du document",doctext:"Texte du document",textplaceholder:"Collez ici le texte complet du document",docfile:"Ou charger un fichier texte",addbtn:"Ajouter le document",addnote:"Les fichiers sont lus localement sur cet appareil. Seuls les fichiers texte brut (.txt ou .md) sont lus comme texte.",biz:"Votre entreprise",bname:"Nom de l'entreprise",biznote:"Le nom de l'entreprise apparaît dans la ligne d'en-tête ci-dessus et dans les réponses imprimées.",data:"Sauvegarde et export",datanote:"La sauvegarde contient le nom de l'entreprise et chaque document conservé dans le coffre, avec son responsable, sa date de dernière relecture et sa prochaine date de relecture. Gardez une copie en lieu sûr.",list:"Documents dans le coffre",nodocs:"Aucun document pour le moment.",del:"Supprimer",words:"mots",owner:"Responsable du document",ownerplaceholder:"Nom de la personne qui tient ce document à jour",reviewdue:"À relire avant le",lastreviewed:"Dernière relecture",noowner:"Aucun responsable pour le moment",noreviewdate:"Aucune date de relecture définie",setowner:"Définir le responsable",ownerprompt:"Nom de la personne qui tient ce document à jour (laisser vide pour effacer)",setreview:"Définir la date de relecture",reviewprompt:"Prochaine date de relecture de ce document, au format AAAA-MM-JJ (laisser vide pour effacer)",markreviewed:"Marquer comme relu",nextreviewprompt:"Prochaine date de relecture, au format AAAA-MM-JJ (laisser vide pour aucune)",baddate:"Veuillez utiliser une date au format AAAA-MM-JJ.",byreview:"Par relecture",overdue:"En retard de relecture",duesoon:"À relire sous 30 jours",current:"À jour",revnodate:"Aucune date de relecture définie",reviewstat:"Documents à relire",withowner:"Documents avec un responsable",reviewflag:"relecture en retard",reviewnote:"Chaque document réparti selon sa date de relecture : en retard de relecture, à relire sous 30 jours, à jour, ou sans date de relecture définie, avec les documents qui portent un responsable comptés, pour qu'un document que personne ne tient à jour se voie comme tel.",about:"À propos de ce coffre",abouttext:"Nous avons conçu le Coffre mémoire de l'entreprise comme la porte d'entrée gratuite de The Firm Remembers, notre système géré pour la mémoire d'entreprise. Le coffre vit ici, dans votre navigateur, sans frais, et les documents restent les vôtres. Lorsqu'une entreprise a besoin de la même mémoire partagée par toute une équipe, tenue à jour et consultée chaque jour, The Firm Remembers prend ce travail en charge. Le coffre reste gratuit dans tous les cas ; le système géré est simplement là lorsque le travail mérite d'être confié.",foot:"Nous avons conçu ce coffre pour qu'une petite entreprise retrouve ses propres mots en quelques secondes : la politique, les horaires, les conditions, cités exactement comme écrits, avec la source nommée à chaque fois.",needtitle:"Veuillez d'abord ajouter un titre et du texte.",vaultof:"Coffre documentaire de",answerfor:"Réponse pour",demo:"Données de démonstration, fictives",demop:"Ce coffre s'ouvre avec une entreprise fictive, Verano Studio, et ses documents en anglais, en français et en espagnol, pour que la première question ait déjà de quoi répondre. Explorez librement : aucun document ici n'est réel. Effacez la démonstration pour commencer avec vos propres documents.",democlear:"Effacer les données de démonstration et commencer vide",langlabel:"Langue",mbhead:"Conçu dans le studio. Prouvé dans le laboratoire.",mbdef:"OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : des systèmes qui répondent, apprennent, créent, immergent, sécurisent et durent, le tout géré de bout en bout.",mbbuyer:"Tout le monde. Tout domaine. Premium par conception.",mbdoor:"Des questions ?"},
+es:{title:"Bóveda de memoria de la empresa",sub:"Guardamos los documentos de los que depende una pequeña empresa en una sola bóveda, en este dispositivo, y respondemos preguntas buscando y citando pasajes de esos documentos, con una cita para cada pasaje, en español, inglés o francés, con una interfaz en 76 idiomas. Sin cuenta, y nada sale del dispositivo.",dash:"De un vistazo",doccount:"Documentos guardados",wordcount:"Palabras guardadas",qcount:"Preguntas hechas en este dispositivo",local:"Todo se guarda solo en este dispositivo, en el almacenamiento local del navegador. Exporte una copia de seguridad con regularidad.",samples:"Cargar documentos de ejemplo",expjson:"Exportar copia (JSON)",impjson:"Importar copia",ask:"Hacer una pregunta",question:"Su pregunta",qplaceholder:"Escriba una pregunta sobre sus documentos",askbtn:"Preguntar",printbtn:"Imprimir respuesta",noanswer:"Aún no hay respuesta. Añada documentos y luego haga una pregunta.",how:"Cómo funcionan las respuestas: dividimos cada documento en pasajes, puntuamos los pasajes según las palabras de la pregunta y mostramos los mejores pasajes palabra por palabra. No escribimos texto nuevo. Si ningún pasaje coincide, lo decimos con claridad. Si el documento del que viene un pasaje pasó su fecha de revisión, su cita lo dice, porque una cita puede ser exacta y aun así estar vencida.",nomatch:"Ningún pasaje de sus documentos coincide con esa pregunta. Pruebe con otras palabras o añada el documento que trata el tema.",foundlead:"Mejores pasajes coincidentes de sus documentos:",source:"Fuente",add:"Añadir un documento",doctitle:"Título del documento",titleplaceholder:"Política de devoluciones",doclang:"Idioma del documento",doctext:"Texto del documento",textplaceholder:"Pegue aquí el texto completo del documento",docfile:"O cargar un archivo de texto",addbtn:"Añadir documento",addnote:"Los archivos se leen localmente en este dispositivo. Solo los archivos de texto plano (.txt o .md) se leen como texto.",biz:"Su negocio",bname:"Nombre del negocio",biznote:"El nombre del negocio aparece en la línea del encabezado y en las respuestas impresas.",data:"Copia de seguridad y exportación",datanote:"La copia guarda el nombre del negocio y cada documento guardado en la bóveda, con su responsable, su fecha de última revisión y su próxima fecha de revisión. Guarde una copia en un lugar seguro.",list:"Documentos en la bóveda",nodocs:"Aún no hay documentos.",del:"Eliminar",words:"palabras",owner:"Responsable del documento",ownerplaceholder:"Nombre de la persona que mantiene este documento al día",reviewdue:"Revisar antes del",lastreviewed:"Última revisión",noowner:"Sin responsable todavía",noreviewdate:"Sin fecha de revisión definida",setowner:"Definir responsable",ownerprompt:"Nombre de la persona que mantiene este documento al día (dejar vacío para borrar)",setreview:"Definir fecha de revisión",reviewprompt:"Próxima fecha de revisión de este documento, como AAAA-MM-DD (dejar vacío para borrar)",markreviewed:"Marcar como revisado",nextreviewprompt:"Próxima fecha de revisión, como AAAA-MM-DD (dejar vacío para ninguna)",baddate:"Use una fecha como AAAA-MM-DD.",byreview:"Por revisión",overdue:"Vencido para revisión",duesoon:"Vence en 30 días",current:"Al día",revnodate:"Sin fecha de revisión definida",reviewstat:"Documentos por revisar",withowner:"Documentos con un responsable",reviewflag:"revisión vencida",reviewnote:"Cada documento repartido según su fecha de revisión: vencido para revisión, vence en 30 días, al día, o sin fecha de revisión definida, con los documentos que llevan un responsable contados, para que un documento que nadie mantiene al día se vea como tal.",about:"Acerca de esta bóveda",abouttext:"Creamos la Bóveda de memoria de la empresa como la puerta de entrada gratuita a The Firm Remembers, nuestro sistema gestionado para la memoria empresarial. La bóveda vive aquí, en su navegador, sin costo, y los documentos siguen siendo suyos. Cuando una empresa necesita la misma memoria compartida por todo un equipo, mantenida al día y consultada cada día, The Firm Remembers se encarga de ese trabajo. La bóveda sigue siendo gratuita en cualquier caso; el sistema gestionado está simplemente ahí cuando el trabajo merece delegarse.",foot:"Creamos esta bóveda para que una pequeña empresa encuentre sus propias palabras en segundos: la política, los horarios, las condiciones, citados tal como están escritos, con la fuente nombrada cada vez.",needtitle:"Añada primero un título y algo de texto.",vaultof:"Bóveda documental de",answerfor:"Respuesta para",demo:"Datos de demostración, ficticios",demop:"Esta bóveda se abre con una empresa ficticia, Verano Studio, y sus documentos en inglés, francés y español, para que la primera pregunta ya tenga de dónde responder. Explore con libertad: ningún documento aquí es real. Borre la demostración para empezar con sus propios documentos.",democlear:"Borrar los datos de demostración y empezar vacío",langlabel:"Idioma",mbhead:"Diseñado en el estudio. Probado en el laboratorio.",mbdef:"OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: sistemas que responden, aprenden, crean, sumergen, aseguran y perduran, todo ello gestionado de principio a fin.",mbbuyer:"Cualquiera. Cualquier dominio. Premium por diseño.",mbdoor:"¿Preguntas?"}
 };
 var SAMPLE_DOCS = [
 {id:"sample-en-returns",title:"Sample: Returns Policy",lang:"en",text:"Sample document. Returns Policy. We accept returns within 30 days of purchase when the item is unused and in its original packaging. To start a return, contact us with the order number and the reason for the return. Refunds go back to the original payment method within 10 business days after we receive the item. Sale items marked final sale cannot be returned. If an item arrives damaged, tell us within 7 days and we arrange a replacement or a full refund, including return postage."},
@@ -119,12 +129,12 @@ var SAMPLE_DOCS = [
 {id:"sample-es-delivery",title:"Ejemplo: Condiciones de entrega",lang:"es",text:"Documento de ejemplo. Condiciones de entrega. Entregamos los pedidos en un plazo de 3 a 5 días laborables. El envío es gratuito en pedidos superiores a 75 euros; en pedidos menores, el envío cuesta 6 euros. Cada pedido incluye un número de seguimiento que enviamos por correo electrónico cuando el paquete sale. Si un paquete llega dañado, avísenos en un plazo de 7 días y organizamos un reemplazo o un reembolso completo."}
 ];
 var DEMO_DOCS = [
-{id:"demo-en-returns",title:"Verano Studio: Returns Policy",lang:"en",text:"Demo document, fictional. Verano Studio is a fictional studio that restores and resells vintage lamps. Returns Policy. We accept returns within 30 days of delivery when the lamp is unused and in its original packaging. To start a return, write to us with the order number and the reason. Refunds go back to the original payment method within 10 business days after the lamp arrives back. Lamps marked final sale cannot be returned. If a lamp arrives damaged, tell us within 7 days and we arrange a replacement or a full refund, including return postage."},
-{id:"demo-fr-hours",title:"Verano Studio : Horaires et services",lang:"fr",text:"Document de démonstration, fictif. Verano Studio est un studio fictif qui restaure et revend des lampes anciennes. Horaires et services. Nous sommes ouverts du lundi au vendredi de 9 h à 17 h, et le samedi de 10 h à 14 h. Nous sommes fermés le dimanche et les jours fériés. Nos services comprennent l'évaluation de lampes anciennes, la restauration sur devis et la livraison locale sur demande. Pour un rendez-vous, appelez pendant les heures d'ouverture ou écrivez-nous et nous répondons le jour ouvrable suivant."},
-{id:"demo-es-delivery",title:"Verano Studio: Condiciones de entrega",lang:"es",text:"Documento de demostración, ficticio. Verano Studio es un estudio ficticio que restaura y revende lámparas antiguas. Condiciones de entrega. Entregamos los pedidos en un plazo de 3 a 5 días laborables. El envío es gratuito en pedidos superiores a 75 euros; en pedidos menores, el envío cuesta 6 euros. Cada pedido incluye un número de seguimiento que enviamos por correo electrónico cuando el paquete sale. Si un paquete llega dañado, avísenos en un plazo de 7 días y organizamos un reemplazo o un reembolso completo."}
+{id:"demo-en-returns",title:"Verano Studio: Returns Policy",lang:"en",owner:"Maya Chen",reviewedOff:-20,dueOff:70,text:"Demo document, fictional. Verano Studio is a fictional studio that restores and resells vintage lamps. Returns Policy. We accept returns within 30 days of delivery when the lamp is unused and in its original packaging. To start a return, write to us with the order number and the reason. Refunds go back to the original payment method within 10 business days after the lamp arrives back. Lamps marked final sale cannot be returned. If a lamp arrives damaged, tell us within 7 days and we arrange a replacement or a full refund, including return postage."},
+{id:"demo-fr-hours",title:"Verano Studio : Horaires et services",lang:"fr",owner:"Lucas Bernard",reviewedOff:-80,dueOff:12,text:"Document de démonstration, fictif. Verano Studio est un studio fictif qui restaure et revend des lampes anciennes. Horaires et services. Nous sommes ouverts du lundi au vendredi de 9 h à 17 h, et le samedi de 10 h à 14 h. Nous sommes fermés le dimanche et les jours fériés. Nos services comprennent l'évaluation de lampes anciennes, la restauration sur devis et la livraison locale sur demande. Pour un rendez-vous, appelez pendant les heures d'ouverture ou écrivez-nous et nous répondons le jour ouvrable suivant."},
+{id:"demo-es-delivery",title:"Verano Studio: Condiciones de entrega",lang:"es",owner:"",reviewedOff:null,dueOff:-9,text:"Documento de demostración, ficticio. Verano Studio es un estudio ficticio que restaura y revende lámparas antiguas. Condiciones de entrega. Entregamos los pedidos en un plazo de 3 a 5 días laborables. El envío es gratuito en pedidos superiores a 75 euros; en pedidos menores, el envío cuesta 6 euros. Cada pedido incluye un número de seguimiento que enviamos por correo electrónico cuando el paquete sale. Si un paquete llega dañado, avísenos en un plazo de 7 días y organizamos un reemplazo o un reembolso completo."}
 ];
 function demoState(){
-  return {bizName:"Verano Studio", lang:"en", docs: DEMO_DOCS.map(function(d){ return {id:d.id, title:d.title, lang:d.lang, text:d.text}; }), questionsAsked:0};
+  return {bizName:"Verano Studio", lang:"en", docs: DEMO_DOCS.map(function(d){ return {id:d.id, title:d.title, lang:d.lang, text:d.text, owner:d.owner || "", lastReviewed: typeof d.reviewedOff === "number" ? demoDay(d.reviewedOff) : "", reviewDue: typeof d.dueOff === "number" ? demoDay(d.dueOff) : ""}; }), questionsAsked:0};
 }
 function hasStoredState(){
   try{ return typeof localStorage !== "undefined" && !!localStorage.getItem("fmv-state"); }catch(e){ return false; }
@@ -202,19 +212,107 @@ function searchDocs(docs, question){
   results.sort(function(a,b){ return b.score - a.score; });
   return results;
 }
-function composeAnswer(docs, question, lang){
+function composeAnswer(docs, question, lang, today){
   var L = STR[lang] || STR.en;
   var all = searchDocs(docs, question);
   var passages = all.slice(0,5);
+  var t = isDateStr(today) ? today : todayStr();
+  var byId = {};
+  (docs || []).forEach(function(d){ if(d && d.id) byId[d.id] = d; });
+  passages.forEach(function(p){ p.overdue = reviewState(byId[p.docId], t) === "overdue"; });
   if(!passages.length){
     return {found:false, passages:[], text:L.nomatch};
   }
   var lines = [L.foundlead];
   for(var i=0;i<passages.length;i++){
-    lines.push(L.source + ": " + passages[i].title);
+    lines.push(L.source + ": " + passages[i].title + (passages[i].overdue ? " \u00b7 " + L.reviewflag : ""));
     lines.push(passages[i].text);
   }
   return {found:true, passages:passages, text:lines.join("\n")};
+}
+
+function isDateStr(s){
+  if(typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  var p = s.split("-"); var y = +p[0], m = +p[1], d = +p[2];
+  if(m < 1 || m > 12 || d < 1 || d > 31) return false;
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+function dateStr(d){
+  var y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + day;
+}
+function todayStr(){ return dateStr(new Date()); }
+function demoDay(n){ var d = new Date(); d.setDate(d.getDate() + n); return dateStr(d); }
+function addDaysStr(s, n){
+  var p = s.split("-"); var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+  return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0");
+}
+function reviewState(doc, today){
+  if(!doc || typeof doc !== "object") return "nodate";
+  var due = isDateStr(doc.reviewDue) ? doc.reviewDue : "";
+  var t = isDateStr(today) ? today : todayStr();
+  if(!due) return "nodate";
+  if(due < t) return "overdue";
+  if(due <= addDaysStr(t, 30)) return "due";
+  return "current";
+}
+function addDoc(state, fields){
+  var s = state && typeof state === "object" ? state : null;
+  if(!s || !Array.isArray(s.docs) || !fields) return null;
+  var title = String(fields.title || "").trim();
+  var text = String(fields.text || "").trim();
+  if(!title || !text) return null;
+  var doc = {id: String(fields.id || ("doc-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7))), title: title, lang: String(fields.lang || "en"), text: String(fields.text), owner: String(fields.owner || "").trim(), reviewDue: isDateStr(fields.reviewDue) ? fields.reviewDue : "", lastReviewed: isDateStr(fields.lastReviewed) ? fields.lastReviewed : ""};
+  s.docs.push(doc);
+  return doc;
+}
+function findDoc(state, docId){
+  if(!state || typeof state !== "object" || !Array.isArray(state.docs)) return null;
+  var hits = state.docs.filter(function(d){ return d && d.id === docId; });
+  return hits.length ? hits[0] : null;
+}
+function setOwner(state, docId, name){
+  var doc = findDoc(state, docId);
+  if(!doc) return null;
+  doc.owner = String(name || "").trim();
+  return doc;
+}
+function setReviewDue(state, docId, value){
+  var doc = findDoc(state, docId);
+  if(!doc) return null;
+  var v = String(value || "").trim();
+  if(v === ""){ doc.reviewDue = ""; return doc; }
+  if(!isDateStr(v)) return null;
+  doc.reviewDue = v;
+  return doc;
+}
+function markReviewed(state, docId, reviewedDate, nextDue){
+  var doc = findDoc(state, docId);
+  if(!doc) return null;
+  if(!isDateStr(reviewedDate)) return null;
+  if(typeof nextDue !== "undefined"){
+    var v = String(nextDue || "").trim();
+    if(v !== "" && !isDateStr(v)) return null;
+    doc.reviewDue = v;
+  }
+  doc.lastReviewed = reviewedDate;
+  return doc;
+}
+function reviewStats(state, today){
+  var s = state && typeof state === "object" ? state : {docs: []};
+  var docs = Array.isArray(s.docs) ? s.docs : [];
+  var t = isDateStr(today) ? today : todayStr();
+  var out = {total: docs.length, overdue: 0, due: 0, current: 0, nodate: 0, withOwner: 0, dueForReview: 0};
+  docs.forEach(function(d){
+    var st = reviewState(d, t);
+    out[st] += 1;
+    if(d && String(d.owner || "").trim()) out.withOwner += 1;
+  });
+  out.dueForReview = out.overdue + out.due;
+  function share(n){ return out.total ? Math.round(n * 100 / out.total) : 0; }
+  out.overdueShare = share(out.overdue); out.dueShare = share(out.due); out.currentShare = share(out.current); out.nodateShare = share(out.nodate); out.withOwnerShare = share(out.withOwner);
+  return out;
 }
 function defaultState(){ return {bizName:"", lang:"en", docs:[], questionsAsked:0}; }
 function loadState(){
@@ -256,6 +354,7 @@ if (typeof window !== "undefined") {
       $("t-doccount").textContent = L().doccount;
       $("t-wordcount").textContent = L().wordcount;
       $("t-qcount").textContent = L().qcount;
+      $("t-reviewstat").textContent = L().reviewstat;
       $("t-local").textContent = L().local;
       $("btn-samples").textContent = L().samples;
       $("btn-export").textContent = L().expjson;
@@ -270,6 +369,9 @@ if (typeof window !== "undefined") {
       $("t-how").textContent = L().how;
       $("t-add").textContent = L().add;
       $("l-doctitle").textContent = L().doctitle;
+      $("l-docowner").textContent = L().owner;
+      $("doc-owner").placeholder = L().ownerplaceholder;
+      $("l-docdue").textContent = L().reviewdue;
       $("doc-title").placeholder = L().titleplaceholder;
       $("l-doclang").textContent = L().doclang;
       $("l-doctext").textContent = L().doctext;
@@ -283,6 +385,8 @@ if (typeof window !== "undefined") {
       $("t-data").textContent = L().data;
       $("t-datanote").textContent = L().datanote;
       $("t-list").textContent = L().list;
+      $("t-byreview").textContent = L().byreview;
+      $("t-reviewnote").textContent = L().reviewnote;
       $("t-about").textContent = L().about;
       $("t-abouttext").textContent = L().abouttext;
       $("t-foot").textContent = L().foot;
@@ -310,14 +414,18 @@ if (typeof window !== "undefined") {
       state.docs.forEach(function(d){ totalWords += String(d.text||"").split(/\s+/).filter(Boolean).length; });
       $("st-words").textContent = String(totalWords);
       $("st-qs").textContent = String(state.questionsAsked || 0);
+      $("st-due").textContent = String(reviewStats(state, todayStr()).dueForReview);
     }
     function renderDocs(){
       var w = $("doc-list");
       if(!state.docs.length){ w.innerHTML = '<p class="small">' + esc(L().nodocs) + "</p>"; return; }
-      var html = "<table><tr><th>" + esc(L().doctitle) + "</th><th>" + esc(L().doclang) + "</th><th>" + esc(L().words) + "</th><th></th></tr>";
+      var stateLabels = {overdue: L().overdue, due: L().duesoon, current: L().current, nodate: L().revnodate};
+      var html = "<table><tr><th>" + esc(L().doctitle) + "</th><th>" + esc(L().doclang) + "</th><th>" + esc(L().owner) + "</th><th>" + esc(L().reviewdue) + "</th><th>" + esc(L().words) + "</th><th></th></tr>";
       state.docs.forEach(function(d){
         var wc = String(d.text||"").split(/\s+/).filter(Boolean).length;
-        html += "<tr><td>" + esc(d.title) + "</td><td>" + esc(d.lang || "") + "</td><td>" + wc + " " + esc(L().words) + '</td><td><button class="btn small danger" data-del="' + esc(d.id) + '">' + esc(L().del) + "</button></td></tr>";
+        var ownerCell = String(d.owner || "").trim() || L().noowner;
+        var reviewCell = stateLabels[reviewState(d, todayStr())] + (isDateStr(d.reviewDue) ? " \u00b7 " + esc(d.reviewDue) : " \u00b7 " + esc(L().noreviewdate)) + (isDateStr(d.lastReviewed) ? "<br>" + esc(L().lastreviewed) + ": " + esc(d.lastReviewed) : "");
+        html += "<tr><td>" + esc(d.title) + "</td><td>" + esc(d.lang || "") + "</td><td>" + esc(ownerCell) + "</td><td>" + reviewCell + "</td><td>" + wc + " " + esc(L().words) + '</td><td><button class="btn small" data-owner="' + esc(d.id) + '">' + esc(L().setowner) + '</button> <button class="btn small" data-due="' + esc(d.id) + '">' + esc(L().setreview) + '</button> <button class="btn small" data-reviewed="' + esc(d.id) + '">' + esc(L().markreviewed) + '</button> <button class="btn small danger" data-del="' + esc(d.id) + '">' + esc(L().del) + "</button></td></tr>";
       });
       html += "</table>";
       w.innerHTML = html;
@@ -332,6 +440,51 @@ if (typeof window !== "undefined") {
           });
         })(dels[i]);
       }
+      w.querySelectorAll("[data-owner]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var doc = findDoc(state, btn.getAttribute("data-owner"));
+          if(!doc) return;
+          var name = window.prompt(L().ownerprompt, String(doc.owner || ""));
+          if(name === null) return;
+          setOwner(state, doc.id, name);
+          saveState(state);
+          renderAll();
+        });
+      });
+      w.querySelectorAll("[data-due]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var doc = findDoc(state, btn.getAttribute("data-due"));
+          if(!doc) return;
+          var value = window.prompt(L().reviewprompt, String(doc.reviewDue || ""));
+          if(value === null) return;
+          if(!setReviewDue(state, doc.id, value)){ window.alert(L().baddate); return; }
+          saveState(state);
+          renderAll();
+        });
+      });
+      w.querySelectorAll("[data-reviewed]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var doc = findDoc(state, btn.getAttribute("data-reviewed"));
+          if(!doc) return;
+          var next = window.prompt(L().nextreviewprompt, String(doc.reviewDue || ""));
+          if(next === null) return;
+          if(!markReviewed(state, doc.id, todayStr(), next)){ window.alert(L().baddate); return; }
+          saveState(state);
+          renderAll();
+        });
+      });
+    }
+    function renderReview(){
+      var w = $("review-list");
+      if(!w) return;
+      var st = reviewStats(state, todayStr());
+      if(!st.total){ w.innerHTML = '<p class="small">' + esc(L().nodocs) + "</p>"; return; }
+      var rows = [[L().overdue, st.overdue, st.overdueShare],[L().duesoon, st.due, st.dueShare],[L().current, st.current, st.currentShare],[L().revnodate, st.nodate, st.nodateShare]];
+      var html = "<table><tr><th>" + esc(L().byreview) + "</th><th>" + esc(L().doccount) + "</th><th>%</th></tr>";
+      rows.forEach(function(r){ html += "<tr><td>" + esc(r[0]) + "</td><td>" + r[1] + "</td><td>" + r[2] + "%</td></tr>"; });
+      html += "</table>";
+      html += '<p class="small">' + esc(L().withowner) + ": " + st.withOwner + " / " + st.total + "</p>";
+      w.innerHTML = html;
     }
     function renderAnswer(){
       var area = $("answer-area");
@@ -339,11 +492,11 @@ if (typeof window !== "undefined") {
       if(!lastAnswer.found){ area.innerHTML = '<p class="small">' + esc(lastAnswer.text) + "</p>"; return; }
       var html = '<p class="small">' + esc(L().foundlead) + "</p>";
       lastAnswer.passages.forEach(function(p){
-        html += '<div class="passage"><div class="cite">' + esc(L().source) + ": " + esc(p.title) + "</div><p>" + esc(p.text) + "</p></div>";
+        html += '<div class="passage"><div class="cite">' + esc(L().source) + ": " + esc(p.title) + (p.overdue ? " \u00b7 " + esc(L().reviewflag) : "") + "</div><p>" + esc(p.text) + "</p></div>";
       });
       area.innerHTML = html;
     }
-    function renderAll(){ renderBizLine(); renderStats(); renderDocs(); renderAnswer(); }
+    function renderAll(){ renderBizLine(); renderStats(); renderDocs(); renderReview(); renderAnswer(); }
     function doExport(){
       var blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
       var url = URL.createObjectURL(blob);
@@ -377,10 +530,10 @@ if (typeof window !== "undefined") {
       var text = $("doc-text").value.trim();
       var dlang = $("doc-lang").value || "en";
       if(!title || !text){ window.alert(L().needtitle); return; }
-      var id = "doc-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7);
-      state.docs.push({id:id, title:title, lang:dlang, text:text});
+      var added = addDoc(state, {title:title, lang:dlang, text:text, owner:$("doc-owner").value, reviewDue:$("doc-due").value});
+      if(!added) return;
       saveState(state);
-      $("doc-title").value = ""; $("doc-text").value = ""; $("doc-file").value = "";
+      $("doc-title").value = ""; $("doc-text").value = ""; $("doc-file").value = ""; $("doc-owner").value = ""; $("doc-due").value = "";
       renderAll();
     });
     $("doc-file").addEventListener("change", function(){
@@ -415,7 +568,7 @@ if (typeof window !== "undefined") {
       if(!lastAnswer.found){ pa.innerHTML = "<h2>" + head + "</h2><p>" + esc(lastAnswer.text) + "</p>"; }
       else {
         var html = "<h2>" + head + "</h2>";
-        lastAnswer.passages.forEach(function(p){ html += "<p><strong>" + esc(L().source) + ": " + esc(p.title) + "</strong></p><p>" + esc(p.text) + "</p>"; });
+        lastAnswer.passages.forEach(function(p){ html += "<p><strong>" + esc(L().source) + ": " + esc(p.title) + (p.overdue ? " \u00b7 " + esc(L().reviewflag) : "") + "</strong></p><p>" + esc(p.text) + "</p>"; });
         pa.innerHTML = html;
       }
       window.print();
@@ -436,7 +589,7 @@ if (typeof window !== "undefined") {
     function translateViaWeb(text,target){ var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + encodeURIComponent("en|" + webLangCode(target)); return fetch(url).then(function(res){ if(!res.ok) throw new Error("translation http " + res.status); return res.json(); }).then(function(data){ var out = data && data.responseData && data.responseData.translatedText; if(!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) throw new Error("translation unavailable"); out = out.replace(/<\/?g[^>]*>/gi, ""); if(out.charAt(0)==="[" && out.charAt(out.length-1)==="]" && text.charAt(0)!=="[") out = out.slice(1,-1); var decoder = document.createElement("textarea"); decoder.innerHTML = out; return decoder.value; }); }
     function translateChunk(text,target){ if(!text || !text.trim()) return Promise.resolve(text); var key = target + "\u0001" + text; if(txCache.has(key)) return Promise.resolve(txCache.get(key)); var job = deviceTranslator ? deviceTranslator.translate(text).catch(function(){ deviceTranslator = null; return translateViaWeb(text,target); }) : translateViaWeb(text,target); return job.then(function(out){ txCache.set(key, out); return out; }); }
     function translateText(text,target){ if(text.length<=420) return translateChunk(text,target); var chunks = []; var rest = text; while(rest.length>420){ var cut = rest.lastIndexOf(". ",420); if(cut<120) cut = rest.lastIndexOf(" ",420); if(cut<120) cut = 420; chunks.push(rest.slice(0,cut+1).trim()); rest = rest.slice(cut+1).trim(); } if(rest) chunks.push(rest); return chunks.reduce(function(chain,chunk){ return chain.then(function(acc){ return translateChunk(chunk,target).then(function(t){ acc.push(t); return acc; }); }); }, Promise.resolve([])).then(function(parts){ return parts.join(" "); }); }
-    var TXSKIP = new Set(["langPick","doc-list","answer-area","print-area","q-input","doc-text","doc-title","biz-name","doc-lang","doc-file","file-import","file-import2"]);
+    var TXSKIP = new Set(["langPick","doc-list","answer-area","review-list","print-area","q-input","doc-text","doc-title","doc-owner","doc-due","biz-name","doc-lang","doc-file","file-import","file-import2"]);
     function txCollect(){ var nodes = []; var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: function(n){ if(!n.nodeValue || !/[A-Za-z\u00C0-\u024F\u0400-\u04FF]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; if(/\d/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; var el = n.parentElement; while(el){ if(el.id && TXSKIP.has(el.id)) return NodeFilter.FILTER_REJECT; if(el.tagName==="SCRIPT" || el.tagName==="STYLE") return NodeFilter.FILTER_REJECT; el = el.parentElement; } return NodeFilter.FILTER_ACCEPT; }}); var n; while(n = walker.nextNode()) nodes.push(n); return nodes; }
     function restoreTx(){ txOriginals.forEach(function(pair){ pair[0].nodeValue = pair[1]; }); txOriginals = []; }
     function applyFlow(code){ restoreTx(); var keep = lang; lang = "en"; applyLang(); lang = keep; document.documentElement.lang = code; document.documentElement.setAttribute("dir", RTL.indexOf(code)!==-1 ? "rtl" : "ltr"); var nodes = txCollect(); txOriginals = nodes.map(function(n){ return [n, n.nodeValue]; }); var uniq = Array.from(new Set(nodes.map(function(n){ return n.nodeValue.trim(); }))); createDeviceTranslator(code).then(function(t){ deviceTranslator = t; return uniq.reduce(function(chain,s){ return chain.then(function(){ return translateText(s,code); }); }, Promise.resolve()); }).then(function(){ var map = new Map(); uniq.forEach(function(s){ var v = txCache.get(code + "\u0001" + s); if(v) map.set(s, v); }); nodes.forEach(function(n){ var k = n.nodeValue.trim(); if(map.has(k)) n.nodeValue = n.nodeValue.replace(k, map.get(k)); }); }).catch(function(){}); }

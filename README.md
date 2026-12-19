@@ -18,6 +18,8 @@ With this tool, we:
 
 - Add a **document** with a title and pasted text, in minutes, or load a plain text file (.txt or .md) read locally on the device
 - Give every document its **own language**, English, French or Spanish, so a French policy and a Spanish set of terms can live side by side in the same vault
+- Name a **document owner** for every document, the person who keeps it current, and set its **review by** date: the owner and the dates sit in the document list, can be set or cleared from the list at any time, a **Mark reviewed** control stamps the day the owner checked it and takes the next review date, the dashboard counts the documents due for review, and a **By review** view splits every document into overdue, due within 30 days, current, or no review date set, so a document nobody keeps current is visible as exactly that
+- See a **review overdue flag on the citation** whenever a quoted passage comes from a document past its review date, in the answer and on the printed answer, because a quote can be exact and still out of date
 - Ask a **question** in plain words and get the best matching passages back, quoted word for word from the stored documents
 - See a **citation on every passage**, naming the source document title, so any answer can be checked against the original in one glance
 - Read a **plain no-match message** when no passage matches, in the interface language, instead of an invented answer
@@ -26,7 +28,7 @@ With this tool, we:
 - Load **three sample documents** with one click to try the vault at once: a returns policy in English, opening hours and services in French, and delivery terms in Spanish, each clearly marked as a sample
 - Put the **business name** in the header line and on printed answers, so the vault reads as the business it belongs to
 - Print an answer as a clean page from the browser
-- Export or import a **JSON backup** of the business name and every document, so the vault can move to another device or be kept safe offline
+- Export or import a **JSON backup** of the business name and every document, with its owner and review dates, so the vault can move to another device or be kept safe offline
 
 ## Who we built it for
 
@@ -42,6 +44,7 @@ The interface carries the full OVIA language set: a **76-language picker**, Engl
 - **Language depth is the niche.** Most document tools treat other languages as a thin translation layer. We wrote the full workflow and messages in English, French and Spanish from the start, let each document keep its own language, and the interface carries 76 languages.
 - **Citations build trust.** Every passage names its source document, so the vault never asks for blind trust. Checking an answer takes seconds, and that habit keeps the vault in daily use.
 - **Exact wording compounds.** Because answers quote the documents word for word, the vault rewards keeping documents current: update the document once, and every future answer follows.
+- **The review date is part of the record too.** A document with no owner and no review date is an answer nobody stands behind. The owner, the last reviewed date and the next review date sit on the same record as the text, the By review view keeps the overdue group visible, and the citation itself flags a passage whose document is past its date, so stale wording is named instead of quietly trusted.
 - **It embeds in the daily workflow.** Answering customer and team questions is not a one-off task; it is the rhythm of running the business. A tool that sits in that rhythm stays.
 - **People see it.** Printed answers carry the business name and the source citation, so the vault shows its value every time an answer is shared.
 
