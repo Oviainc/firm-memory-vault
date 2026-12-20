@@ -1,12 +1,10 @@
 # Firm Memory Vault
 
-**A local-first document vault for small businesses that answers questions by quoting your own documents, with answers in English, French and Spanish and an interface in 76 languages, no account, no subscription.**
-
-**Live tool:** https://oviainc.github.io/firm-memory-vault/
-
-![Workflow: add documents, ask a question, answer with citations](assets/workflow.svg)
+Firm Memory Vault answers questions about a business by quoting its own documents word for word, with a citation on every answer, for owners and small teams.
 
 ![Preview of the tool: vault panel and answer panel with a citation line](assets/preview.svg)
+
+**Try it:** https://oviainc.github.io/firm-memory-vault/
 
 ## What we built
 
