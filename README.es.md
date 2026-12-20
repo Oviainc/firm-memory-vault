@@ -1,12 +1,10 @@
 # Bóveda de memoria de la empresa
 
-**Una bóveda documental para pequeñas empresas que responde preguntas citando sus propios documentos, local ante todo, sin cuenta, sin suscripción, con respuestas escritas en español, inglés y francés y una interfaz en 76 idiomas.**
-
-**Herramienta en vivo:** https://oviainc.github.io/firm-memory-vault/
-
-![Flujo: añadir documentos, hacer una pregunta, respuesta con citas](assets/workflow.svg)
+La Bóveda de memoria de la empresa responde preguntas sobre una empresa citando sus propios documentos palabra por palabra, con una cita en cada respuesta, para propietarios y equipos pequeños.
 
 ![Vista previa de la herramienta: panel de la bóveda y panel de respuesta con una línea de cita](assets/preview.svg)
+
+**Pruébelo:** https://oviainc.github.io/firm-memory-vault/
 
 ## Lo que construimos
 
