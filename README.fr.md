@@ -1,12 +1,10 @@
 # Coffre mémoire de l'entreprise
 
-**Un coffre documentaire pour les petites entreprises qui répond aux questions en citant vos propres documents, local d'abord, sans compte, sans abonnement, avec des réponses écrites en français, anglais et espagnol et une interface en 76 langues.**
-
-**Outil en ligne :** https://oviainc.github.io/firm-memory-vault/
-
-![Déroulement : ajouter des documents, poser une question, réponse avec références](assets/workflow.svg)
+Le Coffre mémoire de l'entreprise répond aux questions sur une entreprise en citant ses propres documents mot pour mot, avec une référence sur chaque réponse, pour les propriétaires et les petites équipes.
 
 ![Aperçu de l'outil : panneau du coffre et panneau de réponse avec une ligne de référence](assets/preview.svg)
+
+**Essayez-le :** https://oviainc.github.io/firm-memory-vault/
 
 ## Ce que nous avons construit
 
