@@ -19,6 +19,7 @@ Con esta herramienta, nosotros:
 - Nombramos un **responsable del documento** para cada documento, la persona que lo mantiene al día, y definimos su fecha **revisar antes del** : el responsable y las fechas figuran en la lista de documentos, se definen o se borran desde la lista en cualquier momento, un botón **Marcar como revisado** registra el día en que el responsable lo comprobó y toma la próxima fecha de revisión, el panel cuenta los documentos por revisar, y una vista **Por revisión** reparte cada documento entre vencido, vence en 30 días, al día, o sin fecha definida, para que un documento que nadie mantiene al día se vea como tal
 - Vemos una **marca de revisión vencida en la cita** cada vez que un pasaje citado viene de un documento que pasó su fecha de revisión, en la respuesta y en la respuesta impresa, porque una cita puede ser exacta y aun así estar vencida
 - Hacemos una **pregunta** con palabras sencillas y recibimos los mejores pasajes coincidentes, citados palabra por palabra desde los documentos guardados
+- Llevamos un **registro de preguntas con sus resultados**: cada pregunta hecha se registra como respondida desde los documentos o sin respuesta encontrada, una vista **Preguntas por resultado** reparte el registro, y una lista **Preguntas sin respuesta** agrupa cada pregunta sin respuesta según cuántas veces se hizo, con la fecha de la última vez, para que el documento que falta lo nombren las propias preguntas
 - Vemos una **cita en cada pasaje**, que nombra el título del documento fuente, para que cualquier respuesta se compruebe en el original de un vistazo
 - Leemos un **mensaje claro cuando no hay coincidencia**, en el idioma de la interfaz, en lugar de una respuesta inventada
 - Vemos la **lista de documentos y su número** en todo momento, con el recuento de palabras de la bóveda y un control para eliminar cada documento
@@ -26,7 +27,7 @@ Con esta herramienta, nosotros:
 - Cargamos **tres documentos de ejemplo** con un clic para probar la bóveda al momento: una política de devoluciones en inglés, horarios y servicios en francés, y condiciones de entrega en español, cada uno marcado con claridad como ejemplo
 - Ponemos el **nombre del negocio** en la línea del encabezado y en las respuestas impresas, para que la bóveda se lea como el negocio al que pertenece
 - Imprimimos una respuesta como página limpia desde el navegador
-- Exportamos o importamos una **copia de seguridad JSON** del nombre del negocio y de cada documento, para mover la bóveda a otro dispositivo o guardarla a salvo sin conexión
+- Exportamos o importamos una **copia de seguridad JSON** del nombre del negocio y de cada documento, y el registro de preguntas con el resultado de cada pregunta hecha, para mover la bóveda a otro dispositivo o guardarla a salvo sin conexión
 
 ## Para quién la construimos
 
@@ -42,6 +43,7 @@ La interfaz lleva el conjunto completo de idiomas de OVIA: un **selector de 76 i
 - **La profundidad de idiomas es el nicho.** La mayoría de las herramientas documentales tratan los demás idiomas como una fina capa de traducción. Redactamos todo el flujo y los mensajes en español, inglés y francés desde el principio, cada documento conserva su propio idioma, y la interfaz lleva 76 idiomas.
 - **Las citas crean confianza.** Cada pasaje nombra su documento fuente, así que la bóveda nunca pide confianza ciega. Comprobar una respuesta lleva segundos, y ese hábito mantiene la bóveda en uso diario.
 - **La redacción exacta se refuerza.** Como las respuestas citan los documentos palabra por palabra, la bóveda premia mantener los documentos al día: el documento se actualiza una vez, y cada respuesta futura lo sigue.
+- **Una pregunta sin respuesta también forma parte del registro.** Cada pregunta se registra con su resultado, y las preguntas sin respuesta se agrupan según cuántas veces se hicieron, para que lo que la bóveda aún no sabe responder se lea en su propio registro, no en la memoria, y el próximo documento por añadir lo nombre la demanda.
 - **La fecha de revisión también forma parte del registro.** Un documento sin responsable y sin fecha de revisión es una respuesta que nadie respalda. El responsable, la fecha de última revisión y la próxima fecha están en el mismo registro que el texto, la vista Por revisión mantiene visible el grupo vencido, y la propia cita marca un pasaje cuyo documento pasó su fecha, para que la redacción vencida se nombre en lugar de creerse en silencio.
 - **Se integra en el trabajo diario.** Responder preguntas de clientes y del equipo no es una tarea aislada; es el ritmo de llevar el negocio. Una herramienta situada en ese ritmo permanece.
 - **La gente la ve.** Las respuestas impresas llevan el nombre del negocio y la cita de la fuente, así que la bóveda muestra su valor cada vez que una respuesta se comparte.
